@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dars rejasi</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f2f5ef;--card:#fff;--ink:#17301f;--mute:#5f7265;--line:#dce5da;--teal:#1d6b47;--gold:#b98a2e;--on:#fff;color-scheme:light}
+:root.dark{--bg:#0d1a13;--card:#16271d;--ink:#eaf2e9;--mute:#9bb0a0;--line:#2a4233;--teal:#5cc98f;--gold:#e0b65a;--on:#08170f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
+h1{font:600 24px Georgia,serif;margin:0 0 8px}
+h2{font:600 18px Georgia,serif;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+p,small,label{color:var(--mute)}small,label{display:block}label{margin-top:10px}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:46px}
+input,select,textarea{width:100%}
+.main,button.sel{background:var(--teal);color:var(--on);border-color:var(--teal)}
+.main{width:100%;margin-top:12px;font-weight:600}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}.row>.s{flex:0 0 46px;border-radius:50%}
+.item{display:flex;gap:10px;align-items:center;padding:10px;margin-bottom:8px;background:var(--card);border-radius:16px;border-left:4px solid var(--gold)}
+.item>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.item>button{min-width:46px;border-radius:50%}
+.done{opacity:.65;border-left-color:var(--teal)}.done b{text-decoration:line-through}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.days button{padding:4px 0;font-size:13px}
+.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 14px}.track i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.tile{aspect-ratio:1;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;border-radius:50% 50% 8px 8px}
+nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;gap:2px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:22px}
+nav button{flex:1;min-width:0;padding:4px 0;font-size:11px;border:0;border-radius:16px}
+nav button::before{display:block;font-size:20px}
+[data-tab=day]:is(nav *)::before{content:"🏠"}
+nav [data-tab=plan]::before{content:"🗓️"}
+nav [data-tab=stat]::before{content:"📊"}
+nav [data-tab=quran]::before{content:"📖"}
+nav [data-tab=book]::before{content:"📚"}
+nav [data-tab=more]::before{content:"✨"}
+body:not([data-tab=day]) header{display:none}
+header svg{height:120px}
+header p{background:var(--card);border-radius:18px;padding:12px;border:1px solid var(--line)}
+header p span{font-size:20px!important;line-height:1.8}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:12px 0}
+form label:first-of-type{margin-top:0}
+form input,form select{background:var(--bg)}
+.item{box-shadow:0 2px 8px #0001}
+.track{height:12px}
+.tiles{gap:5px}
+h1{text-wrap:balance}
+button:active{transform:scale(.97)}
+h1{font-size:26px;margin-top:6px}
+h2{border:0;font-size:19px;margin:28px 0 10px}
+details{margin:10px 0}
+summary{list-style:none;cursor:pointer;text-align:center;padding:13px;border:1.5px dashed var(--teal);border-radius:16px;color:var(--teal);font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ "}
+details[open] summary::before{content:"－ "}
+.item{border-left:0;border:1px solid var(--line);padding:12px}
+nav button{font-size:12px}
+</style>
+</head>
+<body>
+<header><svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 160" style="width:100%;display:block;border-radius:18px;background:#0f3b33" role="img" aria-label="Madrasa gumbazlari va peştoqi"><g fill="#e0b65a" transform="translate(24 24)"><rect x="-4" y="-4" width="8" height="8"/><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)"/></g><g fill="#e0b65a" transform="translate(52 52)"><rect x="-4" y="-4" width="8" height="8"/><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)"/></g><g fill="#e0b65a" transform="translate(336 22)"><rect x="-4" y="-4" width="8" height="8"/><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)"/></g><g fill="#e0b65a" transform="translate(308 54)"><rect x="-4" y="-4" width="8" height="8"/><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)"/></g><g fill="#e0b65a" transform="translate(180 14)"><rect x="-4" y="-4" width="8" height="8"/><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)"/></g><rect x="42" y="70" width="60" height="30" fill="#c9a36a"/><path d="M44 70C24 34 64 30 72 8C80 30 120 34 100 70Z" fill="#1f9a9a"/><path d="M72 8V0" stroke="#e0b65a" stroke-width="3"/><rect x="258" y="70" width="60" height="30" fill="#c9a36a"/><path d="M260 70C240 34 280 30 288 8C296 30 336 34 316 70Z" fill="#1f9a9a"/><path d="M288 8V0" stroke="#e0b65a" stroke-width="3"/><rect x="12" y="96" width="336" height="64" fill="#d8b57c"/><rect x="128" y="34" width="104" height="126" fill="#e3c48d" stroke="#1f9a9a" stroke-width="6"/><path d="M146 160V94.8Q146 64.2 180.0 54Q214 64.2 214 94.8V160Z" fill="#123f5c" stroke="#e0b65a" stroke-width="2"/><path d="M24 150V124.4Q24 113.6 36.0 110Q48 113.6 48 124.4V150Z" fill="#123f5c" stroke="#e0b65a" stroke-width="2"/><path d="M58 150V124.4Q58 113.6 70.0 110Q82 113.6 82 124.4V150Z" fill="#123f5c" stroke="#e0b65a" stroke-width="2"/><path d="M92 150V124.4Q92 113.6 104.0 110Q116 113.6 116 124.4V150Z" fill="#123f5c" stroke="#e0b65a" stroke-width="2"/><path d="M244 150V124.4Q244 113.6 256.0 110Q268 113.6 268 124.4V150Z" fill="#123f5c" stroke="#e0b65a" stroke-width="2"/><path d="M278 150V124.4Q278 113.6 290.0 110Q302 113.6 302 124.4V150Z" fill="#123f5c" stroke="#e0b65a" stroke-width="2"/><path d="M312 150V124.4Q312 113.6 324.0 110Q336 113.6 336 124.4V150Z" fill="#123f5c" stroke="#e0b65a" stroke-width="2"/></svg><p style="text-align:center;margin:8px 0 14px"><span dir="rtl" lang="ar" style="display:block;font-size:22px;color:var(--ink)">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span>Ilm talab qiliş har bir musulmonga farzdir. (Ibn Moja)</p></header>
+<main id="app"></main>
+<nav><button data-tab="day">Bugun</button><button data-tab="plan">Jadval</button><button data-tab="quran">Mutolaa</button><button data-tab="stat">Natija</button><button data-tab="more">Yana</button></nav>
+<script>
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand()}
+if((tg&&tg.colorScheme==='dark')||(!tg?.initData&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');
+let db={};try{db=JSON.parse(localStorage.getItem('darsReja'))||{}}catch(e){}
+const fill=()=>{db.lessons||=[];db.done||={};db.reviews||=[];db.quran||={};db.prayers||={};db.tasks||=[];db.school||=[];db.books||=[];db.books=db.books.filter(v=>v.date);db.words||=[];db.amal||={list:[],done:{}}};fill();
+const save=()=>{try{localStorage.setItem('darsReja',JSON.stringify(db))}catch(e){alert('Saqlab bölmadi')}setTimeout(sync,0)};
+const P=['Bomdod','Peshin','Asr','Şom','Xufton'];
+const WD=['Ya','Du','Se','Ch','Pa','Ju','Sh'],MO=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+const two=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+let tab='day',date=new Date(),period='week',days=[1,2,3,4,5,6],edit=null,timer=null;
+
+function timeOf(l){
+  if(!l.after)return l.time;
+  const p=db.prayers[l.after];if(!p)return '';
+  const[h,m]=p.split(':').map(Number),t=(h*60+m+(l.off||0))%1440;
+  return two(Math.floor(t/60))+':'+two(t%60);
+}
+const when=l=>l.after?l.after+'dan keyin'+(timeOf(l)?', '+timeOf(l):''):l.time;
+const on=d=>{const k=key(d);return db.lessons.filter(l=>l.once?l.once===k:k>=l.from&&(!l.to||k<l.to)&&l.days.includes(d.getDay()))
+  .sort((a,b)=>(timeOf(a)||'99').localeCompare(timeOf(b)||'99'))};
+const isDone=(d,l)=>!!db.done[key(d)+'|'+l.id];
+const bar=p=>`<div class="track"><i style="width:${p}%"></i></div>`;
+function streak(){
+  let n=0,d=new Date();
+  for(let i=0;i<400;i++,d=add(d,-1)){
+    const l=on(d);if(!l.length)continue;
+    if(l.every(x=>isDone(d,x)))n++;else if(i)break;
+  }
+  return n;
+}
+const due=()=>{const t=key(new Date()),out=[];db.reviews.forEach(r=>{
+  const n=[1,3,7,30].find(n=>!r.done[n]);
+  if(n&&key(add(parse(r.date),n))<=t)out.push([r,n])});return out};
+const left=()=>{const s=Math.max(0,Math.ceil((timer.end-Date.now())/1000));return s?two(Math.floor(s/60))+':'+two(s%60):'Vaqt tugadi'};
+
+const views={
+day(){
+  const list=on(date),n=list.filter(l=>isDone(date,l)).length;
+  return `<div class="row"><button class="s" data-move="-1">‹</button><h1 style="text-align:center">${date.getDate()}-${MO[date.getMonth()]}<small>${WDL[date.getDay()]}</small></h1><button class="s" data-move="1">›</button></div>
+  <p>${list.length?n+' / '+list.length+' dars bajarildi':'Bu kunga dars yöq.'} Ketma-ket: ${streak()} kun</p>${bar(list.length?n/list.length*100:0)}
+  ${timer?`<h2>${esc(timer.name)}: <span id="clock">${left()}</span></h2><button data-stop="1">Taymerni yopiş</button>`:''}`+
+  list.map(l=>`<div class="item ${isDone(date,l)?'done':''}"><button class="${isDone(date,l)?'sel':''}" data-check="${l.id}">✓</button>
+  <div data-edit="${l.id}"><b>${esc(l.name)}</b><small>${when(l)}, ${l.min} daqiqa</small></div><button data-play="${l.id}">▶</button></div>`).join('')+
+  `<p>Tahrirlaş uçun dars nomini bosing.</p><button class="main" data-tab="plan">Dars qöşiş</button>
+  <h2>Takrorlaş</h2>`+(due().map(([r,n])=>`<div class="item"><div><b>${esc(r.topic)}</b><small>${n}-kun takrori</small></div><button data-rev="${r.id}" data-n="${n}">✓</button></div>`).join('')||'<p>Bugunga takror yöq.</p>')+
+  `<form data-form="review"><label>Bugun ötilgan mavzu<input name="topic" required></label><button class="main">Takrorga qöşiş</button></form>`;
+},
+plan(){
+  const l=edit&&db.lessons.find(x=>x.id===edit);
+  return `<h1>${l?'Darsni tahrirlaş':'Reja tuziş'}</h1><form data-form="plan">
+  <label>${l?'Dars nomi':'Darslar (vergul bilan)'}<input name="names" required value="${l?esc(l.name):''}"></label>
+  <label>Qaçon boşlanadi<select name="after"><option value="">Aniq vaqtda</option>${P.map(p=>`<option value="${p}" ${l?.after===p?'selected':''}>${p}dan keyin</option>`).join('')}</select></label>
+  <label>Vaqt («Aniq vaqtda» uçun)<input name="time" type="time" value="${l?.time||'16:00'}"></label>
+  <label>Namozdan keyin neça daqiqa ötgaç<input name="off" type="number" min="0" max="600" value="${l?.off??20}"></label>
+  <label>Davomiyligi (daqiqa)<input name="min" type="number" min="5" max="240" value="${l?.min||45}" required></label>
+  <label>Tanaffus (daqiqa)<input name="gap" type="number" min="0" max="120" value="10"></label>
+  <label>Turi<select name="type"><option value="week">Har hafta</option><option value="once" ${l?.once?'selected':''}>Faqat bir kun</option></select></label>
+  <label>Sana (bir kunlik dars uçun)<input name="once" type="date" value="${l?.once||key(date)}"></label>
+  <label>Hafta kunlari</label><div class="days">${[1,2,3,4,5,6,0].map(i=>`<button type="button" class="${days.includes(i)?'sel':''}" data-wd="${i}">${WD[i]}</button>`).join('')}</div>
+  <button class="main">Saqlaş</button></form>${l?'<button class="main" data-del="1">Darsni öçiriş</button>':''}`;
+},
+stat(){
+  const now=new Date(),start=period==='week'?add(now,-((now.getDay()+6)%7)):new Date(now.getFullYear(),now.getMonth(),1);
+  let t=0,d_=0,mins=0,cells='';const s={};
+  for(let d=start;key(d)<=key(now);d=add(d,1)){
+    const list=on(d);let ok=0;
+    list.forEach(l=>{const a=s[l.name]||=[0,0];a[1]++;t++;if(isDone(d,l)){a[0]++;ok++;d_++;mins+=+l.min}});
+    const p=list.length?ok/list.length*100:0;
+    cells+=`<div class="tile" style="background:color-mix(in srgb,var(--teal) ${p*.7}%,var(--card))">${d.getDate()}</div>`;
+  }
+  return `<h1>Statistika</h1><div class="row"><button class="${period==='week'?'sel':''}" data-period="week">Haftalik</button><button class="${period==='month'?'sel':''}" data-period="month">Oylik</button></div>
+  <h2>${t?Math.round(d_/t*100):0}% bajarildi</h2><p>${d_} / ${t} dars, ${Math.floor(mins/60)} soat ${mins%60} daqiqa</p><div class="tiles">${cells}</div><h2>Fanlar</h2>`+
+  Object.entries(s).map(([n,[a,b]])=>`<div>${esc(n)}: ${a} / ${b}</div>${bar(a/b*100)}`).join('');
+},
+quran(){
+  const sum=(from,i)=>Object.entries(db.quran).reduce((a,[k,v])=>k>=from?a+v[i]:a,0);
+  const now=new Date(),w=key(add(now,-6)),m=key(add(now,-29)),t=db.quran[key(now)]||[0,0];
+  return `<h1>Qur'on yodi</h1>`+[['Yangi yodlangan',0],['Takrorlangan',1]].map(([n,i])=>`<h2>${n}</h2><p>Bugun: ${t[i]} bet, 7 kunda: ${sum(w,i)}, 30 kunda: ${sum(m,i)}, jami: ${sum('',i)}</p>`).join('')+
+  `<form data-form="quran"><label>Bugungi yangi yod (bet)<input name="a" type="number" step="0.5" min="0" value="${t[0]}"></label><label>Bugungi takror (bet)<input name="b" type="number" step="0.5" min="0" value="${t[1]}"></label><button class="main">Saqlaş</button></form>`;
+},
+more(){
+  return `<h1>Namoz vaqtlari</h1><p>Masjidingiz vaqtlarini kiriting va vaqti-vaqti bilan yangilab turing.</p><form data-form="prayers">${P.map(p=>`<label>${p}<input type="time" name="${p}" value="${db.prayers[p]||''}"></label>`).join('')}<button class="main">Saqlaş</button></form>
+  <h2>Zaxira nusxa</h2><p>Matnni nusxalab, Telegramdagi «Saved Messages»ga yuboring. Tiklaş uçun uni şu yerga qöying.</p>
+  <textarea id="backup" rows="4"></textarea><button class="main" data-export="1">Nusxa oliş</button><button class="main" data-import="1">Matndan tiklaş</button>`;
+}};
+const day0=views.day,more0=views.more;let shown=null;
+views.day=()=>day0()+`<h2>Topşiriq va imtihonlar</h2>`+[...db.tasks].sort((a,b)=>a.due.localeCompare(b.due)).map(t=>{
+  const n=Math.round((parse(t.due)-parse(key(new Date())))/864e5);
+  return `<div class="item"><div><b>${esc(t.name)}</b><small>${n>0?n+' kun qoldi':n?'Muddati ötgan':'Bugun'}</small></div><button data-cal="${t.id}">🔔</button><button data-task="${t.id}">✓</button></div>`}).join('')+
+  `<form data-form="task"><label>Vazifa yoki imtihon<input name="name" required></label><label>Muddati<input name="due" type="date" required></label><label>Qaçon eslatilsin? (ixtiyoriy)<input name="remind" type="datetime-local"></label><button class="main">Qöşiş</button></form>`;
+views.more=()=>{const t=key(new Date()),done=db.amal.done[t]||[];
+  return `<h1>Kundalik amallar</h1>`+db.amal.list.map(a=>`<div class="item"><button class="${done.includes(a.id)?'sel':''}" data-amal="${a.id}">✓</button><div>${esc(a.name)}</div><button data-amaldel="${a.id}">✕</button></div>`).join('')+
+  `<form data-form="amal"><label>Yangi amal (masalan, vird)<input name="name" required></label><button class="main">Qöşiş</button></form>
+  <h2>Arabça luğat (${db.words.length})</h2>`+db.words.map(w=>`<div class="item"><div data-word="${w.id}"><b dir="auto">${esc(w.ar)}</b><small>${shown===w.id?esc(w.uz):'Maʼnosini köriş uçun bosing'}</small></div><button data-worddel="${w.id}">✕</button></div>`).join('')+
+  `<form data-form="word"><label>Arabça söz<input name="ar" dir="auto" required></label><label>Maʼnosi<input name="uz" required></label><button class="main">Qöşiş</button></form>`+more0()};
+views.book=()=>{
+  const now=new Date(),sum=from=>db.books.filter(v=>v.date>=from).reduce((a,v)=>a+v.pages,0);
+  return `<h1>Badiiy kitob</h1><p>Bugun: ${sum(key(now))} bet, 7 kunda: ${sum(key(add(now,-6)))}, 30 kunda: ${sum(key(add(now,-29)))}, jami: ${sum('')}</p>
+  <form data-form="book"><label>Kitob nomi<input name="book" required value="${esc(db.books.at(-1)?.book||'')}"></label><label>Öqilgan betlar soni<input name="pages" type="number" min="1" max="2000" required></label><button class="main">Qöşiş</button></form><h2>Oxirgi yozuvlar</h2>`+
+  db.books.slice(-15).reverse().map(v=>`<div class="item"><div><b>${esc(v.book)}</b><small>${parse(v.date).getDate()}-${MO[parse(v.date).getMonth()]}, ${v.pages} bet</small></div><button data-bookdel="${v.id}">✕</button></div>`).join('');
+};
+const day1=views.day,plan1=views.plan;
+const WDL=['Yakşanba','Duşanba','Seşanba','Çorşanba','Payşanba','Juma','Şanba'];
+const school=(d,del)=>db.school.filter(v=>v.d===d).sort((a,b)=>a.time.localeCompare(b.time)).map(v=>`<div class="item"><div><b>${esc(v.name)}</b><small>${v.time}${v.room?', '+esc(v.room):''}</small></div>${del?`<button data-sdel="${v.id}">✕</button>`:''}</div>`).join('');
+views.day=()=>{const h=school(date.getDay());return (h?`<h2>Madrasa darslari, ${WDL[date.getDay()]}</h2>${h}`:'')+day1()};
+views.plan=()=>edit?plan1():`<h1>Madrasa jadvali</h1>`+([1,2,3,4,5,6,0].map(d=>{const h=school(d,true);return h?`<h2>${WDL[d]}</h2>${h}`:''}).join('')||'<p>Jadval hali boş.</p>')+
+  `<form data-form="school"><label>Hafta kuni<select name="d">${[1,2,3,4,5,6,0].map(d=>`<option value="${d}" ${db.school.at(-1)?.d===d?'selected':''}>${WDL[d]}</option>`).join('')}</select></label><label>Boşlaniş vaqti<input name="time" type="time" required></label><label>Tugaş vaqti<input name="end" type="time" required></label><label>Fan<input name="name" required></label><label>Ustoz yoki xona (ixtiyoriy)<input name="room"></label><button class="main">Jadvalga qöşiş</button></form>`+plan1();
+const day2=views.day;
+const after=(t,n)=>{const[h,m]=t.split(':').map(Number),x=Math.min(1439,h*60+m+n);return two(Math.floor(x/60))+':'+two(x%60)};
+function homework(){
+  const k=key(date);
+  const list=db.school.filter(v=>v.d===date.getDay()).sort((a,b)=>a.time.localeCompare(b.time));
+  return list.length?'<h2>Keyingi darsga vazifa</h2>'+list.map(v=>{const src=v.id+'|'+k,h=db.tasks.find(x=>x.src===src);
+    return `<form data-form="hw"><input type="hidden" name="id" value="${v.id}"><label>${esc(v.name)}<input name="text" required value="${h?esc(h.text):''}" placeholder="Qanday vazifa berildi?"></label><label>Qaçon eslatilsin? (ixtiyoriy)<input name="remind" type="datetime-local" value="${h?.remind||''}"></label><button class="${h?'':'main'}">${h?'Yangilaş':'Vazifani saqlaş'}</button></form>`}).join(''):'';
+}
+function tomorrow(){
+  const d=add(new Date(),1),h=school(d.getDay()),tasks=db.tasks.filter(x=>x.due===key(d));
+  return h||tasks.length?`<h2>Eslatma: ertaga, ${WDL[d.getDay()]}</h2>${h}`+tasks.map(x=>`<div class="item"><div><b>${esc(x.name)}</b><small>Ertaga topşiriladi</small></div><button data-cal="${x.id}">🔔</button></div>`).join(''):'';
+}
+views.day=()=>(key(date)===key(new Date())?tomorrow():'')+homework()+day2();
+const quran0=views.quran;views.quran=()=>quran0()+views.book();
+const SUB={Q:"Qur’on qiroati va tajvid",A:"Arab tili",H:"Hadis",Z:"Zamonaviy arab tilida so‘zlashuv",M:"Mustalahul hadis",F:"Fiqh",T:"Tafsir",K:"Kalom ilmi",N:"Arab tili (nahv)",D:"Diniy an’ana va marosimlar",I:"Islom tarixi",B:"Balog‘at",X:"Kasbiy faoliyatda xorijiy til",G:"Fiqh ilmiga kirish",U:"Ulumul Qur’on",S:"Falsafa asoslari",W:"Arab tili (m)",R:"Meros hisoblash ilmi",L:"Arab tili (mutolaa)",V:"Muhovara",O:"Informatika",Y:"Dinshunoslik",P:"Davlat va din munosabatlari",E:"O‘zbekistonning eng yangi tarixi",C:"Mantiq",J:"Usulul fiqh"};
+const TEA={ax:"Axmedov Diyor",ab:"Abdurahimov Javohir",tu:"Turg‘unboyev Anvar",kb:"Kadirov Begzod",mu:"Mustafoyev Abu Bakr",is:"Ismoilov Namoz",mm:"Mamadazizov Jaloliddin",ra:"Ramazonov Shahzod",ak:"Akramov Maqsud",xo:"Xolnazarov Ismatullo",as:"Askarov Diydor",mi:"Mirboboyev Mirabbos",na:"Najmiddinov Asadullo",ad:"Abdullayev Akram",ya:"Yakubov Azim",qu:"Qudratov Erkin",sf:"Saidov Firdavs",ha:"Hayitov Laziz",da:"Davlatov Abdulloh",rh:"Rahmatov Bahodir",rb:"Rahimov Abdulbosit",ka:"Karimov Anvar",us:"Usmonov Adiz",ss:"Saidov Shahboz",nm:"No‘monov Muhiddin",ay:"Ayman Usmon",rk:"Rahmonov Akbar",ig:"Isayev G‘ofur",an:"Ahmedov Narzillo",xm:"Xodjayev Mustafo",bo:"Boltayev A’zam"};
+const GR=['101','102','201','202','301','302','303','401','402','403'];
+const TT=[
+["Qax Aab Htu Zkb Mmu Fis Tmm Kra Qak Nxo","Amm Aab Zkb Das Tmu Nxo Htu Tmi Kra Qak","Amm Qax Das Aab Htu Tmu Fis Qak Tmi Kra"],
+["Amm Aab Kna Iad Qak Htu Fis Nxo Kra Tya","Amm Aab Iad Kna Bya Fis Qak Hqu Nxo Kra","Xsf Gmi Aab Htu Fis Qak Tmm Kra Hqu Uax"],
+["Amm Aab Htu Iad Sha Mmu Kda Tmi Wxo Rrh","Amm Aab Iad Trb Kda Tmu Sha Uax Frh Wxo","Qax Xsf Trb Aab Tmu Kda Tmm Rrh Tmi Htu"],
+["Amm Aab Qka Kna Nxo Htu Kda Ius Uax Frh","Amm Qax Kna Gss Kda Lab Htu Wxo Rrh Ius","Gmi Qax Gss Qka Fis Kda Lab Frh Ius Htu"],
+["Sha Aab Anm Trb Vay Tmu Nxo Crk Hqu Frh","Oig Sha Trb Anm Lab Vay Mmu Hqu Frh Jrk","Yan Oig Aab Qka Tmu Sha Vay Frh Crk Tya"],
+["Qax Pxm Anm Htu Fis Bya Ius Tmi Frh Crk","Pxm Ebo Gss Anm Htu Ius Fis Frh Jrk Tya","Ebo Yan Qka Gss Ius Fis Bya Jrk Tmi Frh"]];
+function setGroup(g){
+  const i=GR.indexOf(g);db.group=g;db.school=db.school.filter(v=>!v.id.startsWith('tt:'));
+  if(i<0)return;
+  TT.forEach((day,d)=>day.forEach((row,n)=>{const c=row.split(' ')[i];
+    const[time,end]=[['08:30','09:50'],['10:00','11:20'],d===4?['11:30','12:50']:['11:40','13:00']][n];
+    db.school.push({id:'tt:'+g+':'+d+':'+n,d:d+1,time,end,name:SUB[c[0]],room:TEA[c.slice(1)]})}));
+}
+const plan2=views.plan;
+views.plan=()=>(edit?'':`<h1>Guruhingiz</h1><select id="group"><option value="">Guruhni tanlang</option>${GR.map(g=>`<option ${db.group===g?'selected':''}>${g}</option>`).join('')}</select>`)+plan2();
+document.addEventListener('change',e=>{if(e.target.id==='group'){setGroup(e.target.value);save();render()}});
+const SERVER='';
+let sent='';
+function sync(){
+  if(!SERVER||!tg?.initData)return;
+  const items=db.tasks.map(t=>{let at=add(parse(t.due),-1);at.setHours(20,0);if(t.remind)at=new Date(t.remind);return{text:t.name,at:at.getTime()}})
+    .filter(x=>x.at>Date.now()).sort((a,b)=>a.at-b.at).slice(0,30);
+  const now=JSON.stringify(items);if(now===sent)return;sent=now;
+  fetch(SERVER,{method:'POST',body:JSON.stringify({initData:tg.initData,items})}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0})
+    .catch(()=>{sent='';alert('Eslatma serverga yuborilmadi. Internetni tekşirib, ilovani qayta oçing.')});
+}
+sync();
+function render(){
+  document.body.dataset.tab=tab;
+  app.innerHTML=views[tab]();
+  app.querySelectorAll?.('form').forEach(f=>{
+    const d=document.createElement('details'),m=document.createElement('summary');
+    const names={review:'Takrorga mavzu qöşiş',task:'Vazifa yoki imtihon qöşiş',school:'Madrasa darsi qöşiş',plan:'Şaxsiy dars qöşiş',quran:"Qur'on betini yoziş",book:'Kitob betini yoziş',amal:'Amal qöşiş',word:'Söz qöşiş',prayers:'Namoz vaqtlarini kiritiş'};
+    m.textContent=f.dataset.form==='hw'?f.querySelector('label').textContent:names[f.dataset.form]||'Oçiş';d.open=!!edit&&f.dataset.form==='plan';
+    f.before(d);d.append(m,f);
+  });
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('sel',b.dataset.tab===tab));
+}
+const sure=b=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='Işonçingiz komilmi? Yana bosing';return false};
+function close_(l){const t=key(new Date());if(l.once||l.from>=t)db.lessons=db.lessons.filter(x=>x!==l);else l.to=t}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-edit],[data-word]');if(!b)return;const x=b.dataset;
+  if(x.tab){tab=x.tab;edit=null;if(tab==='day')date=new Date()}
+  else if(x.move)date=add(date,+x.move);
+  else if(x.period)period=x.period;
+  else if(x.wd){const i=+x.wd;days=days.includes(i)?days.filter(v=>v!==i):[...days,i];b.classList.toggle('sel');return}
+  else if(x.check){if(key(date)>key(new Date()))return alert('Kelajakdagi darsni belgilab bölmaydi');const k=key(date)+'|'+x.check;db.done[k]?delete db.done[k]:db.done[k]=1;save()}
+  else if(x.edit){const l=db.lessons.find(v=>v.id===x.edit);edit=l.id;if(l.days)days=[...l.days];tab='plan'}
+  else if(x.del){if(!sure(b))return;close_(db.lessons.find(v=>v.id===edit));edit=null;tab='day';save()}
+  else if(x.play){const l=db.lessons.find(v=>v.id===x.play);timer={name:l.name,end:Date.now()+l.min*60000}}
+  else if(x.stop)timer=null;
+  else if(x.rev){db.reviews.find(r=>r.id===x.rev).done[x.n]=1;save()}
+  else if(x.export){const a=document.getElementById('backup');a.value=JSON.stringify(db);a.select();navigator.clipboard?.writeText(a.value).then(()=>b.textContent='Nusxalandi',()=>{});return}
+  else if(x.import){let v;try{v=JSON.parse(document.getElementById('backup').value);if(!Array.isArray(v.lessons))throw 0}catch(err){return alert('Matn notöğri')}
+    if(!sure(b))return;db=v;fill();save();tab='day'}
+  else if(x.task){if(!sure(b))return;db.tasks=db.tasks.filter(v=>v.id!==x.task);save()}
+  else if(x.amal){const t=key(new Date()),d=db.amal.done[t]||[];db.amal.done[t]=d.includes(x.amal)?d.filter(v=>v!==x.amal):[...d,x.amal];save()}
+  else if(x.amaldel){if(!sure(b))return;db.amal.list=db.amal.list.filter(v=>v.id!==x.amaldel);save()}
+  else if(x.word)shown=shown===x.word?null:x.word;
+  else if(x.worddel){if(!sure(b))return;db.words=db.words.filter(v=>v.id!==x.worddel);save()}
+  else if(x.bookdel){if(!sure(b))return;db.books=db.books.filter(v=>v.id!==x.bookdel);save()}
+  else if(x.sdel){if(!sure(b))return;db.school=db.school.filter(v=>v.id!==x.sdel);save()}
+  else if(x.cal){
+    const t=db.tasks.find(v=>v.id===x.cal);let at=add(parse(t.due),-1);at.setHours(20,0);if(t.remind)at=new Date(t.remind);
+    if(at<new Date())at=new Date(Date.now()+10*60000);
+    const f=d=>key(d).replace(/-/g,'')+'T'+two(d.getHours())+two(d.getMinutes())+'00';
+    const url='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Vazifa: '+t.name)+'&dates='+f(at)+'/'+f(new Date(at.getTime()+30*60000));
+    tg?.initData?tg.openLink(url):window.open(url,'_blank');return}
+  else return;
+  render();
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const kind=e.target.dataset.form,f=Object.fromEntries(new FormData(e.target)),today=key(new Date());
+  if(kind==='review')db.reviews.push({id:uid(),topic:f.topic.trim(),date:today,done:{}});
+  if(kind==='quran')db.quran[today]=[+f.a,+f.b];
+  if(kind==='prayers')db.prayers=f;
+  if(kind==='plan'){
+    const once=f.type==='once',names=(edit?[f.names]:f.names.split(',')).map(s=>s.trim()).filter(Boolean);
+    if(!names.length||(once?!f.once:!days.length))return alert('Dars va kunni tanlang');
+    if(!f.after&&!f.time)return alert('Vaqtni kiriting');
+    const old=edit&&db.lessons.find(v=>v.id===edit);
+    const[h,m]=(f.time||'0:0').split(':').map(Number);
+    let t=h*60+m,off=+f.off;
+    names.forEach(name=>{
+      const l={id:uid(),name,min:+f.min};
+      if(once)l.once=f.once;else{l.days=[...days];l.from=today}
+      if(f.after){l.after=f.after;l.off=off}else l.time=two(Math.floor(t/60)%24)+':'+two(t%60);
+      db.lessons.push(l);
+      if(old&&db.done[today+'|'+old.id])db.done[today+'|'+l.id]=1;
+      t+=l.min+ +f.gap;off+=l.min+ +f.gap;
+    });
+    if(old)close_(old);
+    date=once?parse(f.once):new Date();edit=null;tab='day';
+  }
+  if(kind==='task')db.tasks.push({id:uid(),name:f.name,due:f.due,remind:f.remind});
+  if(kind==='amal')db.amal.list.push({id:uid(),name:f.name});
+  if(kind==='word')db.words.push({id:uid(),ar:f.ar,uz:f.uz});
+  if(kind==='book')db.books.push({id:uid(),date:today,book:f.book.trim(),pages:+f.pages});
+  if(kind==='school')db.school.push({id:uid(),d:+f.d,time:f.time,end:f.end,name:f.name.trim(),room:f.room.trim()});
+  if(kind==='hw'){
+    const v=db.school.find(x=>x.id===f.id),src=v.id+'|'+key(date),text=f.text.trim();
+    let due=add(date,1);
+    while(!db.school.some(x=>x.name===v.name&&x.d===due.getDay()))due=add(due,1);
+    db.tasks=db.tasks.filter(x=>x.src!==src);
+    db.tasks.push({id:uid(),src,text,remind:f.remind,name:v.name+': '+text,due:key(due)});
+  }
+  save();render();
+});
+setInterval(()=>{const c=document.getElementById('clock');if(c&&timer)c.textContent=left()},1000);
+render();
+</script>
+</body>
+</html>
